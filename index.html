@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pari ✨</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+width:90%;
+max-width:720px;
+padding:50px;
+text-align:center;
+background:rgba(255,255,255,.16);
+backdrop-filter:blur(20px);
+border-radius:30px;
+box-shadow:0 25px 60px rgba(0,0,0,.25);
+color:#fff;
+animation:show 1.3s;
+}
+
+@keyframes show{
+from{
+opacity:0;
+transform:translateY(40px) scale(.9);
+}
+to{
+opacity:1;
+transform:translateY(0) scale(1);
+}
+}
+
+.small{
+letter-spacing:6px;
+font-size:14px;
+opacity:.9;
+margin-bottom:15px;
+}
+
+h1{
+font-size:65px;
+margin-bottom:20px;
+text-shadow:0 0 20px rgba(255,255,255,.6);
+}
+
+#line{
+font-size:22px;
+line-height:1.8;
+min-height:80px;
+margin-bottom:35px;
+}
+
+button{
+padding:16px 45px;
+font-size:18px;
+font-weight:bold;
+border:none;
+border-radius:50px;
+cursor:pointer;
+background:#fff;
+color:#ff4d8d;
+transition:.4s;
+}
+
+button:hover{
+transform:scale(1.08);
+background:#ff4d8d;
+color:#fff;
+box-shadow:0 0 25px #ff4d8d;
+}
+
+#msg{
+margin-top:30px;
+font-size:24px;
+font-weight:bold;
+color:#fff;
+}
+
+.star{
+position:absolute;
+pointer-events:none;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-10vh) rotate(0deg);
+opacity:1;
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+opacity:0;
+}
+}
+
+.footer{
+position:absolute;
+bottom:20px;
+color:white;
+font-size:14px;
+opacity:.8;
+}
+</style>
+
+</head>
+<body>
+
+<div class="card">
+
+<div class="small">WELCOME</div>
+
+<h1>🌸 Pari 🌸</h1>
+
+<p id="line"></p>
+
+<button onclick="showMessage()">Open</button>
+
+<div id="msg"></div>
+
+</div>
+
+<div class="footer">
+Made with ✨
+</div>
+
+<script>
+
+const text="Hi Pari 👋\n\nI don't know if you'll remember this page, but I hope it brings a small smile to your face. Wishing you happiness, success and lots of beautiful moments ahead. 🌸";
+
+let i=0;
+
+function typing(){
+
+if(i<text.length){
+
+document.getElementById("line").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typing,40);
+
+}
+
+}
+
+typing();
+
+function showMessage(){
+
+document.getElementById("msg").innerHTML=
+"✨ Nice to meet you, Pari! Have an amazing day. 🌷";
+
+burst();
+
+}
+
+function star(){
+
+let s=document.createElement("div");
+
+s.className="star";
+
+let emoji=["✨","🌸","🤍","💫","⭐","🦋"];
+
+s.innerHTML=emoji[Math.floor(Math.random()*emoji.length)];
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.fontSize=(18+Math.random()*22)+"px";
+
+s.style.animationDuration=(4+Math.random()*4)+"s";
+
+document.body.appendChild(s);
+
+setTimeout(()=>{
+s.remove();
+},8000);
+
+}
+
+setInterval(star,180);
+
+function burst(){
+
+for(let i=0;i<40;i++){
+
+setTimeout(star,i*30);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
